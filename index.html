@@ -2619,6 +2619,65 @@ footer{
 
 }
 
+
+/* =========================================================
+   BAND II HINWEIS UND COVER
+   ========================================================= */
+
+.hero p.band-ii-hint{
+
+  margin-top:22px;
+
+  margin-bottom:0;
+
+  max-width:36rem;
+
+  font-family:
+    Cinzel,
+    serif;
+
+  font-size:.78rem;
+
+  letter-spacing:.04em;
+
+  line-height:1.65;
+
+  color:var(--gold2);
+
+}
+
+
+.hero p.band-ii-hint a{
+
+  color:inherit;
+
+  border-bottom:
+    1px solid
+    rgba(215,170,104,.45);
+
+}
+
+
+.hero p.band-ii-hint a:hover{
+
+  color:var(--gold);
+
+  border-bottom-color:
+    var(--gold2);
+
+}
+
+
+#band-ii .book-wrap{
+
+  max-width:400px;
+
+  margin:
+    0 auto
+    36px;
+
+}
+
 </style>
 
 </head>
@@ -2803,6 +2862,18 @@ footer{
 
       </div>
 
+
+      <p class="band-ii-hint">
+
+        <a
+          id="bandIiHint"
+          href="#band-ii"
+        >
+          Bald: Band II – Unter gebrochenem Licht. Erscheint am 06.12.2026
+        </a>
+
+      </p>
+
     </div>
 
 
@@ -2985,6 +3056,117 @@ footer{
           </div>
 
         </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     BAND II
+     ========================================================= -->
+
+<section
+  class="story"
+  id="band-ii"
+>
+
+  <div class="container">
+
+
+    <div class="section-head">
+
+      <div class="eyebrow">
+        SYNAERIS · Band II
+      </div>
+
+
+      <h3>
+        Unter gebrochenem Licht
+      </h3>
+
+    </div>
+
+
+
+    <div class="story-grid">
+
+
+      <div>
+
+        <div class="book-wrap">
+
+          <figure class="book-card">
+
+            <img
+              src="synaeris-band-ii.jpg"
+              alt="SYNAERIS – Band II: Unter gebrochenem Licht von Daniel Donauer"
+            >
+
+          </figure>
+
+        </div>
+
+
+        <aside class="quote-card">
+
+          <blockquote>
+
+            „Manche Wahrheiten wurden nicht vergessen.
+            Sie wurden begraben.“
+
+          </blockquote>
+
+          <cite>
+            SYNAERIS · BAND II
+          </cite>
+
+        </aside>
+
+      </div>
+
+
+
+      <div class="story-copy">
+
+        <p>
+
+          Pareh hat die Trinenfälle überlebt. Doch seit das Wasser ihm antwortet, kann er nicht mehr verbergen, was ihn anders macht. Solaris ist ihm weiter auf den Fersen – und seine Suche nach Antworten führt ihn immer tiefer in eine Vergangenheit, die aus der Geschichte der Reiche getilgt wurde.
+
+        </p>
+
+
+        <p>
+
+          In den Kanälen von Karesh’ya geraten Pareh und Dasuta auf die Spur verschwundener Kinder. Was als Versuch beginnt, ihnen zu helfen, führt unter die Stadt, zu einem uralten Resonanzort und zu Menschen, deren Schicksal sich mit ihrem eigenen verbindet.
+
+        </p>
+
+
+        <p>
+
+          Während Solaris seinen Einfluss ausweitet, führt die Reise weiter in die Frostlande des Nordens. Dort, tief unter den Bergen, warten die vergessenen Hochschmieden von Arken-Fyr. In ihren schwarzen Hallen glüht noch immer ein Feuer, das seit Jahrhunderten keinen Träger mehr gefunden hat.
+
+        </p>
+
+
+        <p>
+
+          Doch die alten Mächte lassen sich nicht allein durch Stärke wecken. Zwischen Verfolgung, Krieg und verschütteten Wahrheiten müssen Pareh und seine Gefährten lernen, einander zu vertrauen. Denn was sie entdecken, bedroht die Ordnung der Reiche – und bringt jeden in Gefahr, der ihnen nahesteht.
+
+        </p>
+
+
+        <p>
+
+          Der zweite Band der epischen Fantasy-Saga SYNAERIS – über Vertrauen, Verlust und eine Verbindung, die selbst die Trennung der Elemente überdauert.
+
+        </p>
 
       </div>
 
@@ -3202,8 +3384,8 @@ footer{
           Unter gebrochenem Licht
         </h4>
 
-        <p>
-          Veröffentlichung folgt.
+        <p id="bandIiRelease">
+          Erscheint: 06.12.2026
         </p>
 
       </article>
@@ -3735,6 +3917,85 @@ setInterval(
   2000
 );
 
+
+</script>
+
+
+<script>
+
+/*
+  Band II wechselt am 06.12.2026, 00:00 Europe/Zurich.
+  Eigenes Skript, unabhängig von der Saga-Animation.
+*/
+
+(function(){
+
+  var released = false;
+
+  try{
+
+    var parts = new Intl.DateTimeFormat(
+      "en-GB",
+      {
+        timeZone:"Europe/Zurich",
+        year:"numeric",
+        month:"2-digit",
+        day:"2-digit"
+      }
+    ).formatToParts(new Date());
+
+    var year = "";
+    var month = "";
+    var day = "";
+
+    parts.forEach(function(part){
+
+      if(part.type === "year"){
+        year = part.value;
+      }
+
+      if(part.type === "month"){
+        month = part.value;
+      }
+
+      if(part.type === "day"){
+        day = part.value;
+      }
+
+    });
+
+    released =
+      (year + "-" + month + "-" + day) >= "2026-12-06";
+
+  }catch(error){
+
+    released = false;
+
+  }
+
+
+  var hint = document.getElementById("bandIiHint");
+
+  if(hint){
+
+    hint.textContent = released
+      ? "Jetzt neu: Band II – Unter gebrochenem Licht"
+      : "Bald: Band II – Unter gebrochenem Licht. Erscheint am 06.12.2026";
+
+  }
+
+
+  var status = document.getElementById("bandIiRelease");
+
+  if(status){
+
+    status.textContent = released
+      ? "Erschienen: 06.12.2026"
+      : "Erscheint: 06.12.2026";
+
+  }
+
+})();
 
 </script>
 
